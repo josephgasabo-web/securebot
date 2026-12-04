@@ -1,6 +1,6 @@
 # 🛡️ SecureBot: A Cybersecurity Assistant Chatbot
 
-A chatbot that answers everyday security questions using **Retrieval-Augmented Generation (RAG)**: it searches a library of security guides before answering and cites its sources. It can also **call tools**: it tests passwords and scans suspicious messages using code from my earlier projects, [Password Strength Checker](https://github.com/josephgasabo-web/password-strength-checker) and [Spam & AI-Phishing Detector](https://github.com/josephgasabo-web/spam-detector).
+A chatbot that answers everyday security questions using **Retrieval-Augmented Generation (RAG)**: it searches a library of security guides before answering and cites its sources. It can also **call tools**: it tests passwords and scans suspicious messages using code from my earlier projects, [Password Strength Checker](https://github.com/josephgasabo-web/Password_Checker) and [Spam & AI-Phishing Detector](https://github.com/josephgasabo-web/Spam-Detector).
 
 Everything runs **locally and for free** with open-source models through [Ollama](https://ollama.com). No API keys, and no data leaves your computer except the anonymized breach check.
 
