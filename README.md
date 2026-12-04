@@ -1,6 +1,6 @@
 # 🛡️ SecureBot: A Cybersecurity Assistant Chatbot
 
-A chatbot that answers everyday security questions using **Retrieval-Augmented Generation (RAG)**: it searches a library of security guides before answering and cites its sources. It can also **call tools**: it tests passwords and scans suspicious messages using code from my earlier projects, [Password Strength Checker](https://github.com/YOUR_USERNAME/password-strength-checker) and [Spam \& AI-Phishing Detector](https://github.com/YOUR_USERNAME/spam-detector).
+A chatbot that answers everyday security questions using **Retrieval-Augmented Generation (RAG)**: it searches a library of security guides before answering and cites its sources. It can also **call tools**: it tests passwords and scans suspicious messages using code from my earlier projects, [Password Strength Checker](https://github.com/josephgasabo-web/password-strength-checker) and [Spam & AI-Phishing Detector](https://github.com/josephgasabo-web/spam-detector).
 
 Everything runs **locally and for free** with open-source models through [Ollama](https://ollama.com). No API keys, and no data leaves your computer except the anonymized breach check.
 
@@ -41,8 +41,8 @@ Your question
 3. GENERATE  ─ the model answers from the references and cites them
      │
      └── or calls a TOOL when the question needs one:
-           check\_password → strength score + Have I Been Pwned breach check
-           check\_message  → phishing patterns, trigger words, email header checks
+           check_password → strength score + Have I Been Pwned breach check
+           check_message  → phishing patterns, trigger words, email header checks
 ```
 
 **Why RAG?** Language models can confidently make things up. Giving the model trusted documents and asking it to cite them makes answers more accurate and lets the user verify them.
@@ -58,21 +58,21 @@ securebot/
 ├── ingest.py            ← Builds the vector database from the knowledge folder
 ├── tools.py             ← Tools the model can call
 ├── config.py            ← Model names and settings
-├── password\_checker.py  ← From my Password Strength Checker project
-├── spam\_detector.py     ← From my Spam \& AI-Phishing Detector project
+├── password_checker.py  ← From my Password Strength Checker project
+├── spam_detector.py     ← From my Spam & AI-Phishing Detector project
 ├── knowledge/           ← Security guides the bot searches
 │   ├── passwords.md
 │   ├── phishing.md
 │   ├── mfa.md
-│   ├── breach\_response.md
-│   └── safe\_browsing.md
+│   ├── breach_response.md
+│   └── safe_browsing.md
 └── requirements.txt
 ```
 
 ## 🔧 Customize It
 
 * **Add knowledge:** drop a new `.md` file into `knowledge/` (use `#` for the title and `##` for sections), then run `python ingest.py` again.
-* **Change the model:** edit `config.py` or set an environment variable, e.g. `SECUREBOT\_CHAT\_MODEL=llama3.2 streamlit run app.py`. The model must support tool calling.
+* **Change the model:** edit `config.py` or set an environment variable, e.g. `SECUREBOT_CHAT_MODEL=llama3.2 streamlit run app.py`. The model must support tool calling.
 * **Terminal mode:** run `python bot.py` to chat without the web page.
 
 ## 🔒 Privacy and Safety
@@ -100,5 +100,5 @@ securebot/
 ## 👤 Author
 
 **Joseph Coclet Gasabo**
-Cybersecurity \& AI Student, Central Piedmont Community College, Charlotte, NC
+Cybersecurity & AI Student, Central Piedmont Community College, Charlotte, NC
 
