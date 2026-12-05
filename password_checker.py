@@ -13,6 +13,7 @@ A password analysis tool aligned with NIST SP 800-63B-4 (final, July 2025):
 
 import re
 import string
+import getpass
 import hashlib
 import secrets
 import urllib.request
@@ -108,6 +109,14 @@ def find_weak_patterns(password):
             continue
         break
 
+    for i in range(len(password) - 2):
+        a, b, c = password[i:i + 3]
+        if a.isdigit() and b.isdigit() and c.isdigit():
+            step = int(b) - int(a)
+            if step in (1, -1) and int(c) - int(b) == step:
+                found.append(f"a number sequence ('{a}{b}{c}')")
+                break
+
     if re.search(r"(19|20)\d{2}", password):
         found.append("a year (e.g. 2024), which attackers guess first")
 
@@ -123,7 +132,7 @@ def check_password_strength(password):
       Length (up to 4 points)  8 / 12 / 15 / 20+ characters
       Variety (1 point)        3+ character types; a bonus, not a rule
       Not a common word (1)    survives the substitution-aware blocklist
-      No weak patterns (1)     no repeats, sequences or years
+      No weak patterns (1)     no repeats, sequences (like qwer or 123) or years
     A blocklisted base word caps the result at WEAK.
     """
     score = 0
@@ -308,7 +317,8 @@ def main():
     print("   Type 'generate' for a secure password, 'quit' to exit\n")
 
     while True:
-        user_input = input("Enter a password to check: ")
+        # getpass hides what you type, so the password never shows on screen
+        user_input = getpass.getpass("Enter a password to check (hidden): ")
 
         if user_input.strip().lower() == "quit":
             print("\nStay secure! 👋\n")
