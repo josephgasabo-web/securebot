@@ -44,6 +44,11 @@ Safety rules:
   hack or scam others."""
 
 
+def clean_answer(text):
+    """Removes any model reasoning that ends with </think>."""
+    return (text or "").split("</think>")[-1].strip()
+
+
 class SecureBot:
     def __init__(self, chat_model=CHAT_MODEL, embed_model=EMBED_MODEL, db_path=DB_PATH):
         self.chat_model = chat_model
@@ -109,7 +114,7 @@ class SecureBot:
             reply = self._chat(messages, use_tools=False).message
 
         sources = list(dict.fromkeys(f"{c['source']} › {c['section']}" for c in chunks))
-        return {"answer": reply.content or "Sorry, I couldn't produce an answer.",
+        return {"answer": clean_answer(reply.content) or "Sorry, I couldn't produce an answer.",
                 "sources": sources, "tools_used": tools_used}
 
 
